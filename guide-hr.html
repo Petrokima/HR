@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petrokima HR — دليل الموارد البشرية · HR manual</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<link href="fonts/cairo.css?v=5.3.0" rel="stylesheet">
+<!-- HR manual (30 Nov 2026): the desktop HR app page by page — signing in with the two-step code, the menu, employees and
+     their window, attendance and requests, the monthly payroll cycle (entries, allowances, penalties, loans, authorize → post),
+     communication, reports and records. Two complete halves (Arabic, then English) so the same page prints as the PDF
+     (tests/tools/make-guide-pdfs.js → guides/guide-hr.pdf). Screenshots: the real desktop app with SAMPLE names, made by
+     tests/tools/make-guide-shots.js hr. -->
+<style>
+:root{--red:#E93326;--navy:#02102B;--ink:#1c2333;--muted:#5d6678;--line:#e3e6ec;--bg:#f5f6f8;--card:#fff;--soft:#fdecea;--ok:#e8f6ee;--okline:#1f9d55}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff;padding:22px 0 26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{background:#fff;color:var(--red);font-weight:800;letter-spacing:.5px;padding:6px 14px;border-radius:10px;font-size:18px}
+.jump{display:flex;gap:8px;flex-wrap:wrap}
+.jump a{color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 14px;text-decoration:none;font-size:14px}
+h1{font-size:27px;line-height:1.35;margin:16px 0 6px}
+.sub{color:#c9cfdb;margin:0}
+main{padding:20px 0 30px}
+section.lang{margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+h2{font-size:21px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+h3{font-size:17px;margin:14px 0 6px}
+.num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+ol,ul{margin:6px 0 0;padding-inline-start:22px}
+li{margin:4px 0}
+.b{display:inline-block;background:#eef1f6;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-weight:700;white-space:nowrap}
+.note{background:var(--soft);border-inline-start:4px solid var(--red);border-radius:10px;padding:10px 14px;margin:12px 0 0}
+.trial{background:#fff7d6;border-color:#f0d78a}
+.trial h2{color:#7a5a00}
+.good{background:var(--ok);border-inline-start:4px solid var(--okline);border-radius:10px;padding:10px 14px;margin:12px 0 0}
+.toc{columns:2;column-gap:28px;margin:6px 0 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:14px 0 0}
+.dshots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 0}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.5}
+figure.wide{grid-column:1/-1}
+@media (max-width:640px){.b{white-space:normal}.shots{grid-template-columns:1fr 1fr}.dshots{grid-template-columns:1fr}.toc{columns:1}h1{font-size:23px}}
+section.en{direction:ltr;text-align:left}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:6px 16px 30px}
+@page{size:A4;margin:12mm}
+@media print{
+  body{background:#fff;font-size:12.5px;line-height:1.55}
+  header{padding:12px 0 14px;border-radius:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .jump{display:none}
+  h1{font-size:21px;margin:8px 0 4px}
+  main{padding:10px 0 0}
+  .card{break-inside:auto;padding:12px 14px;margin:0 0 10px;border-radius:10px}
+  .card h2{break-after:avoid}
+  section.en{break-before:page}
+  .shots{grid-template-columns:repeat(4,1fr);gap:10px;break-inside:avoid}
+  .dshots{gap:10px;break-inside:avoid}
+  figure{break-inside:avoid}
+  footer{padding:2px 16px 0;font-size:10px;line-height:1.35}
+  footer span{font-size:10px!important}
+  main{padding-bottom:0}
+  section.lang{margin-bottom:0}
+  .num,.note,.good,.b,.trial{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.pic{margin:14px 0 0}
+.pic.small img{max-width:420px;margin:0 auto}
+.pic.small figcaption{text-align:center}
+.part{background:var(--navy);color:#fff;border-color:var(--navy)}
+.part h2{margin:0;font-size:22px}
+.part p{margin:4px 0 0;color:#c9cfdb}
+table.roles{width:100%;border-collapse:collapse;margin:10px 0 0;font-size:14px}
+table.roles th,table.roles td{border:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}
+table.roles th{background:#eef1f6}
+@media print{
+  .pic img{max-width:66%;margin:0 auto}
+  .pic.small img{max-width:40%}
+  .pic figcaption{text-align:center}
+  .part{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-after:avoid}
+  table.roles{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><span class="logo">PETROKIMA</span>
+    <nav class="jump"><a href="#ar">العربية</a><a href="#en">English</a><a href="guide-hr.pdf">PDF</a></nav></div>
+  <h1>دليل الموارد البشرية · HR manual</h1>
+  <p class="sub">نظام الحضور والموارد البشرية والرواتب على الكمبيوتر — بتروكيما · The attendance, HR and payroll system on the computer — Petrokima</p>
+</div></header>
+
+<main class="wrap">
+
+<!-- ═══════════════════════════ العربية ═══════════════════════════ -->
+<section class="lang ar" id="ar" lang="ar" dir="rtl">
+
+<div class="card trial">
+  <h2>فترة تجريبية</h2>
+  <p style="margin:0">النظام الآن في <b>فترة تجريبية</b>. <b>استمروا في استخدام النظام الحالي كالمعتاد</b> (البصمة والرواتب والإجراءات الحالية) <b>إلى جانب النظام الجديد</b>، حتى يُعلن غير ذلك.</p>
+</div>
+
+<div class="card">
+  <h2>محتويات الدليل</h2>
+  <ol class="toc">
+    <li>الدخول والرمز المكوّن من ٦ أرقام</li><li>القائمة والصلاحيات</li><li>طريقة العمل في كل الصفحات</li><li>لوحة التحكم</li>
+    <li>الموظفون</li><li>نافذة الموظف</li><li>خطوط التبعية</li><li>قاعدة الاستثناء</li><li>قواعد الحضور</li><li>تكليف المشروعات</li>
+    <li>تنبيهات الموارد البشرية</li><li>طلبات تحديث البيانات</li><li>المستخدمون والصلاحيات</li>
+    <li>الحضور</li><li>الانصراف المطلوب تسجيله</li><li>فحص المواقع</li><li>الأذونات</li><li>الإجازات</li><li>المأموريات</li>
+    <li>طلبات الموارد البشرية والكروت</li><li>الإجازات الرسمية</li>
+    <li>دورة الرواتب الشهرية</li><li>القيم الشهرية</li><li>بدل المشروع</li><li>الجزاءات</li><li>السلف</li><li>تشغيل الرواتب</li>
+    <li>سجل الرواتب</li><li>حاسبة الصافي والإجمالي</li>
+    <li>الإعلانات</li><li>صوت الموظف</li><li>المشروعات</li><li>الرفع الجماعي</li><li>التقارير</li><li>الملغى والمغلق</li>
+  </ol>
+</div>
+
+<div class="card part"><h2>الجزء الأول — البداية</h2><p>الدخول، القائمة، وطريقة العمل</p></div>
+
+<div class="card">
+  <h2><span class="num">١</span> الدخول والرمز المكوّن من ٦ أرقام</h2>
+  <ol>
+    <li>افتح <b dir="ltr">hr.petrokima-hr.com</b> في Chrome أو Edge أو Firefox. اكتب كود الموظف وكلمة المرور ثم اضغط <span class="b">Sign in</span>.</li>
+    <li>حسابات الموارد البشرية ومسؤول النظام تحتاج <b>دخولاً بخطوتين</b>: افتح تطبيق المصادقة على هاتفك (Google أو Microsoft Authenticator) واكتب الرمز المكوّن من ٦ أرقام. أول مرة تمسح رمز QR. النافذة تُغلق بعد ٥ دقائق بدون رمز.</li>
+    <li>بدون الرمز يعمل حسابك كحساب موظف عادي فقط. فقدت هاتفك؟ اطلب من مسؤول النظام إعادة تعيين الدخول بخطوتين.</li>
+    <li>يتم تسجيل خروجك تلقائياً بعد ١٠ دقائق بدون استخدام (تحذير قبلها بدقيقة). زر F5 يُبقيك في نفس الصفحة.</li>
+  </ol>
+  <figure class="pic small"><img src="guide-hr-img/h-code.jpg" alt="نافذة الرمز المكوّن من ٦ أرقام" loading="lazy"><figcaption>نافذة الرمز بعد كلمة المرور</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٢</span> القائمة والصلاحيات</h2>
+  <p style="margin:0">في الأعلى: <span class="b">Dashboard</span> و<span class="b">Reports</span> ثم ثلاث قوائم منسدلة: <b dir="ltr">Workforce</b> (الموظفون والحضور والطلبات)، <b dir="ltr">Payroll</b> (الرواتب)، <b dir="ltr">Config</b> (الإعدادات والمستخدمون). الرقم الأحمر بجانب القائمة = ما ينتظر قرارك. زر <span class="b">🙋 Me</span> يفتح خدمتك الذاتية (طلباتك، حضورك، مفرداتك).</p>
+  <table class="roles">
+    <tr><th>الدور</th><th>ما يراه ويفعله</th></tr>
+    <tr><td>الموارد البشرية</td><td>كل صفحات الموظفين والحضور والطلبات، القيم الشهرية والجزاءات والسلف، واعتماد (Authorize) الرواتب.</td></tr>
+    <tr><td>أخصائي موارد بشرية</td><td>نفس بيانات الموظفين والحضور والطلبات، <b>بدون أي مبالغ رواتب</b> (لا صفحة رواتب ولا سلف، والجزاءات بالأيام والساعات فقط).</td></tr>
+    <tr><td>مسؤول النظام / المالية</td><td>الإعدادات، و<b>ترحيل وقفل</b> (Post) الرواتب بعد اعتماد الموارد البشرية، والصلاحيات وسجل المراجعة.</td></tr>
+  </table>
+  <div class="note">لا يقرر أحد في طلبه الخاص: صفك أنت يظهر عليه «Your own» بدلاً من أزرار القرار. ويمكن لمسؤول النظام إخفاء صفحات معيّنة عن حساب معيّن.</div>
+</div>
+
+<div class="card">
+  <h2><span class="num">٣</span> طريقة العمل في كل الصفحات</h2>
+  <ul>
+    <li><span class="b">⬇ Excel</span> في كل صفحة يصدّر ما تراه. تحت كل قسم: مرشح القسم والوحدة ومربع الحالة مع العدد.</li>
+    <li>الجدول أعرض من الشاشة؟ يظهر زر <span class="b">↔ Fit width</span> فوقه لتصغيره.</li>
+    <li>التاريخ يُكتب يوماً ثم شهراً ثم سنة (26102026 أو 26/10/2026)، أو اكتب 0 ثم Tab لتاريخ اليوم، أو افتح التقويم 📅. التاريخ غير الصحيح يظهر بالأحمر ولا يُحفظ.</li>
+    <li><b>لا يُحذف شيء أبداً:</b> المعاملات (إجازات، أذونات، جزاءات، سلف، طلبات) تُلغى بزر ⊘ مع ذكر السبب وتبقى في السجل؛ وغيرها يُغلق ويُحفظ في صفحة <span class="b">Cancelled &amp; closed</span>.</li>
+    <li>إذا غيّر زميل نفس السجل بعد أن فتحته، يرفض النظام الحفظ ويعرض لك آخر نسخة — أعد التعديل واحفظ.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2><span class="num">٤</span> لوحة التحكم</h2>
+  <ul>
+    <li>شرائط ملونة لكل ما ينتظر: إجازات، أذونات، طلبات، تنبيهات المواقع، تنبيهات العقود والبطاقات — اضغط الشريط للانتقال إلى الصفحة.</li>
+    <li>بطاقات: الموظفون النشطون، المسجّلون اليوم، المشروعات، وصافي الرواتب المحسوب لحظياً.</li>
+    <li><span class="b">+ Log Attendance</span> لإضافة حضور يدوي، و<span class="b">Payroll Run</span> لصفحة الرواتب.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-dashboard.jpg" alt="لوحة التحكم" loading="lazy"><figcaption>Dashboard</figcaption></figure>
+</div>
+
+<div class="card part"><h2>الجزء الثاني — الموظفون</h2><p>Workforce: بيانات الموظفين والتنظيم</p></div>
+
+<div class="card">
+  <h2><span class="num">٥</span> الموظفون</h2>
+  <ul>
+    <li><b dir="ltr">Workforce → Employees</b>: سجل الموظفين. اضغط عنوان العمود للترتيب، واكتب في المربع تحته للتصفية، و<span class="b">☰ Columns</span> لاختيار الأعمدة (٣٦ عموداً).</li>
+    <li>اضغط أي صف لفتح نافذة الموظف، أو <span class="b">+ Add Employee</span> لموظف جديد (الكود التالي يُقترح تلقائياً).</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-employees.jpg" alt="سجل الموظفين" loading="lazy"><figcaption>Employees</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٦</span> نافذة الموظف</h2>
+  <ul>
+    <li>الحقول الإلزامية عليها <b>*</b> حمراء، وعند الفتح تظهر قائمة بالناقص. لا يُحفظ موظف جديد بحقول ناقصة.</li>
+    <li>الرقم القومي ١٤ رقماً بالضبط، ويملأ تاريخ الميلاد تلقائياً. نهاية فترة الاختبار = تاريخ التعيين + ٣ أشهر، ونهاية العقد = سنة من بدايته (غير الدائم) — تلقائياً إذا تركتها فارغة.</li>
+    <li>القسم والوحدة والمسمى والجامعة والكلية قوائم؛ اختر «➕ Other» لقيمة جديدة.</li>
+    <li><b>الراتب والعناصر الثابتة لا تتغير مباشرة:</b> اضغط <span class="b">💼 Request a fixed pay change</span> — يُرسل الطلب لعضو مجلس الإدارة، ويُطبق بعد موافقته من بداية دورة رواتب كاملة.</li>
+    <li><span class="b">📝 Ask employee to update data</span> يطلب من الموظف إكمال بياناته من هاتفه. <span class="b">Reset phone</span> عند تغيير الموظف لهاتفه.</li>
+    <li>داخل النافذة أيضاً: رصيد الإجازات، <span class="b">🎓 Certificates</span>، <span class="b">📜 Employment history</span> (ترك العمل وإعادة التعيين)، وقاعدة الحضور الخاصة به. ثم <span class="b">Save</span>.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-empwin.jpg" alt="نافذة الموظف" loading="lazy"><figcaption>نافذة الموظف</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٧</span> خطوط التبعية</h2>
+  <p style="margin:0"><b dir="ltr">Workforce → Reporting lines</b>: الموظفون بدون مدير مباشر في الأعلى. علّم الموظفين، اختر المدير، ثم <span class="b">Assign to selected</span>. المدير المباشر هو من يوافق على طلبات فريقه — ابقِ هذه الصفحة مكتملة.</p>
+  <figure class="pic"><img src="guide-hr-img/h-reporting.jpg" alt="خطوط التبعية" loading="lazy"><figcaption>Reporting lines</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٨</span> قاعدة الاستثناء وموظفو المواقع</h2>
+  <ul>
+    <li><b dir="ltr">Workforce → Exception rule</b>: من عليها لا يُخصم منه تأخير ولا يُحسب له إضافي (مثل المديرين العامين).</li>
+    <li>غيّر القائمة إلى <b>«Site staff»</b>: موظفو المواقع يجب أن يسجّلوا في مشروع، ولا تُحتسب لهم بصمة الماكينة.</li>
+    <li>علّم الموظفين ثم <span class="b">Add selected</span>، أو <span class="b">Remove selected</span> للإزالة.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-exempt.jpg" alt="قاعدة الاستثناء" loading="lazy"><figcaption>Exception rule</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٩</span> قواعد الحضور</h2>
+  <ul>
+    <li><b dir="ltr">Workforce → Attendance rules</b>: ساعات العمل والمرونة وأيام الراحة، وخصم يوم الغياب والبصمة الناقصة. <span class="b">+ New rule</span> لقاعدة جديدة.</li>
+    <li><span class="b">+ Assign a rule</span>: للشركة كلها أو قسم أو وحدة أو موظف، دائمة أو مؤقتة (مثل رمضان — تعود القاعدة العادية تلقائياً بعد نهايتها).</li>
+    <li>تؤثر على الرواتب فقط من الشهر المكتوب في الإعدادات «Attendance rules apply to pay from»؛ قبله تُطبق قاعدة الشركة العامة.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-attrules.jpg" alt="قواعد الحضور" loading="lazy"><figcaption>Attendance rules</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">١٠</span> تكليف المشروعات</h2>
+  <p style="margin:0"><b dir="ltr">Workforce → Project assignments</b>: الموظف المكلّف بمشروعات يرى على هاتفه هذه المشروعات فقط ولا يسجّل في غيرها. علّم الموظفين، اكتب المشروع، ثم <b>Add to ticked</b>. المدير المباشر يستطيع أيضاً تكليف فريقه من هاتفه.</p>
+  <figure class="pic"><img src="guide-hr-img/h-assign.jpg" alt="تكليف المشروعات" loading="lazy"><figcaption>Project assignments</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">١١</span> تنبيهات الموارد البشرية</h2>
+  <ul>
+    <li><b dir="ltr">Workforce → HR alerts</b>: العقود التي تنتهي، نهاية فترة الاختبار، انتهاء البطاقة الشخصية والشهادات وبطاقات ذوي الإعاقة. توصية المدير المباشر تظهر في العمود.</li>
+    <li>العقد: <span class="b">Renew 1 year</span> أو <span class="b">Not renewing</span>. فترة الاختبار: <span class="b">Confirm</span> أو <span class="b">Do not confirm</span>.</li>
+    <li>البطاقة الشخصية: <span class="b">📄 Request new ID from all listed</span> — يرسل الموظف صورة البطاقة الجديدة من هاتفه، فتراجعها وتقبلها مع تاريخ الانتهاء الجديد.</li>
+    <li>تصل أيضاً رسالة بريد يومية بالتنبيهات للموارد البشرية والمديرين.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-hralerts.jpg" alt="تنبيهات الموارد البشرية" loading="lazy"><figcaption>HR alerts</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">١٢</span> طلبات تحديث البيانات</h2>
+  <ul>
+    <li><b dir="ltr">Workforce → Data requests</b>: <span class="b">📝 New request</span> — اختر القسم والوحدة أو أكواد، والحقول المطلوبة، ورسالة. يجيب الموظف من هاتفه.</li>
+    <li>الموبايل الشخصي والبريد والعنوان تُحفظ فوراً؛ باقي الحقول تنتظر مراجعتك (قبول أو إرجاع مع ملاحظة).</li>
+    <li>جدول «✏️ Changes made by employees» يعرض ما غيّره الموظفون بأنفسهم — <span class="b">✓ Mark all shown as seen</span> بعد المراجعة.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-dreq.jpg" alt="طلبات تحديث البيانات" loading="lazy"><figcaption>Data requests</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">١٣</span> المستخدمون — فك الحظر وكلمات المرور</h2>
+  <ul>
+    <li><b dir="ltr">Config → Users &amp; roles</b>: حسابات الموظفين. الحساب المحظور (بعد إجابات خاطئة لسنة الميلاد أو موقوف) — افتح الحظر.</li>
+    <li><span class="b">Reset password</span>: يعطي كلمة مرور مؤقتة (المربع الفارغ = كلمة المرور الأولى المعتادة). <span class="b">🎲 Random password</span> يصنع كلمة مرور عشوائية تُعرض مرة واحدة.</li>
+    <li>بطاقة <b>«🔑 Asked for a new password»</b> تعرض من طلب المساعدة من شاشة «نسيت كلمة المرور» — بعد إعادة التعيين تُغلق تلقائياً.</li>
+    <li>الأدوار وحسابات الموظفين الإداريين يغيّرها مسؤول النظام فقط.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-users.jpg" alt="المستخدمون" loading="lazy"><figcaption>Users &amp; roles</figcaption></figure>
+</div>
+
+<div class="card part"><h2>الجزء الثالث — الحضور والطلبات</h2><p>Workforce: الحضور اليومي وقرارات الطلبات</p></div>
+
+<div class="card">
+  <h2><span class="num">١٤</span> الحضور</h2>
+  <ul>
+    <li><b dir="ltr">Workforce → Attendance</b>: سجل واحد لكل موظف في اليوم، بمصدره (📱 الهاتف، 🖐 الماكينة، ✍ يدوي) وسطور المشروعات.</li>
+    <li><span class="b">+ Add Entry</span> لإضافة يوم يدوياً، أو اضغط أي صف لتعديله. يوم عليه <b>«⚠ missing»</b> = انصراف ناقص: اكتب وقت الانصراف واحفظ — الرواتب لا تُعتمد وهناك أيام ناقصة.</li>
+    <li><span class="b">🖐 Import fingerprint machine</span>: ارفع ملف ماكينة البصمة (ZKTeco). الهاتف والماكينة في نفس اليوم يُدمجان، والإدخال اليدوي لا يُستبدل أبداً.</li>
+    <li>تبويب <span class="b">📅 Calendar</span>: تقويم موظف واحد بالشهر أو الأسبوع مع مجاميع شهر الرواتب. لإلغاء يوم استخدم ⊘ مع السبب.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-attendance.jpg" alt="الحضور" loading="lazy"><figcaption>١ — Attendance: Records</figcaption></figure>
+  <figure class="pic"><img src="guide-hr-img/h-attendance-cal.jpg" alt="تقويم الحضور" loading="lazy"><figcaption>٢ — Attendance: Calendar</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">١٥</span> الانصراف المطلوب تسجيله</h2>
+  <p style="margin:0"><b dir="ltr">Workforce → Check-outs to record</b>: موظفون حاولوا الانصراف بعيداً عن مكتبهم أو موقعهم، أو غادروا دون انصراف، مع رسالتهم. اضبط الوقت ثم <span class="b">✓ Record</span> لتسجيل الانصراف، أو <span class="b">✕ Reject</span> مع السبب. يصل الموظف إشعار.</p>
+  <figure class="pic"><img src="guide-hr-img/h-coreq.jpg" alt="الانصراف المطلوب تسجيله" loading="lazy"><figcaption>Check-outs to record</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">١٦</span> فحص المواقع</h2>
+  <ul>
+    <li><b dir="ltr">Workforce → Location checks</b>: القواعد (يضبطها مسؤول النظام): رفض أو تحذير خارج الموقع، نطاق الموقع، تطبيق أندرويد إلزامي، أقدم إصدار مسموح.</li>
+    <li>🧭 من يُسمح له بالتسجيل بعيداً عن مكتبه أو موقعه (مثل المديرين)، و📍 من يُسمح له بتحديد مواقع المشروعات من هاتفه.</li>
+    <li>قائمة التحذيرات (خارج الموقع، برنامج تزييف الموقع، تغيير ساعة الهاتف…) مع رابط الخريطة، و<span class="b">📌 Set as site point</span> لتحديد نقطة الموقع من تسجيل صحيح.</li>
+    <li>نقاط المواقع (خط العرض والطول والنطاق) والمكاتب وموظفو كل مكتب.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-locations.jpg" alt="فحص المواقع" loading="lazy"><figcaption>Location checks</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">١٧</span> الأذونات</h2>
+  <p style="margin:0"><b dir="ltr">Workforce → Permissions</b>: أذونات التأخير والانصراف المبكر (عدد محدود في كل شهر رواتب، حتى ساعتين). خطوة المدير المباشر تظهر تحت كل طلب. اضغط <span class="b">Decide</span> للقرار — النافذة تعرض اليوم الفعلي (التأخير والانصراف المبكر). <span class="b">+ New request</span> لإذن تدخله الموارد البشرية.</p>
+  <figure class="pic"><img src="guide-hr-img/h-permissions.jpg" alt="الأذونات" loading="lazy"><figcaption>Permissions</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">١٨</span> الإجازات</h2>
+  <ul>
+    <li><b dir="ltr">Workforce → Vacations</b>: الإجازة تصل الموارد البشرية بعد موافقة المدير المباشر — <span class="b">Approve</span> أو <span class="b">Reject</span>. اضغط الصف لتفاصيل الرصيد.</li>
+    <li><span class="b">+ Add vacation</span> لإجازة تدخلها الموارد البشرية. الرصيد السنوي يحسبه النظام: ١٥ يوماً في السنة الأولى، ٢١ بعدها، ٣٠ بعد ١٠ سنوات تأمين أو سن ٥٠؛ والعارضة ٧ أيام.</li>
+    <li>رفع الأرصدة الافتتاحية: صفحة الرفع الجماعي ← «Leave balances (left on a date)».</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-leaves.jpg" alt="الإجازات" loading="lazy"><figcaption>Vacations</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">١٩</span> المأموريات الخارجية</h2>
+  <p style="margin:0"><b dir="ltr">Workforce → Missions</b>: المأمورية تصل الموارد البشرية بعد المدير المباشر — <span class="b">✓ Approve</span> أو <span class="b">✕ Reject</span>. يوم المأمورية المعتمد لا يُخصم فيه تأخير أو انصراف مبكر (الموظف ما زال يسجّل من هاتفه). <span class="b">+ Add a mission</span> لإضافة مأمورية مباشرة لموظف أو أكثر (يُبلَّغ المدير).</p>
+  <figure class="pic"><img src="guide-hr-img/h-missions.jpg" alt="المأموريات" loading="lazy"><figcaption>Missions</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٢٠</span> طلبات الموارد البشرية والكروت الشخصية</h2>
+  <ul>
+    <li><b dir="ltr">Workforce → HR requests</b>: خطابات، شهادات، نسخ مفردات وغيرها — اضغط <span class="b">Handle</span> واكتب الرد وغيّر الحالة.</li>
+    <li>قسم 🪪 Business cards: بعد موافقة المدير، جهّز بيانات الكارت بالإنجليزية وأرسلها للموظف ليؤكدها، ثم تذهب للمسؤول عن الطباعة.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-hrreq.jpg" alt="طلبات الموارد البشرية" loading="lazy"><figcaption>HR requests</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٢١</span> الإجازات الرسمية</h2>
+  <p style="margin:0"><b dir="ltr">Config → Public holidays</b>: <span class="b">+ Add holiday</span>. يوم الإجازة الرسمية لا يُحسب غياباً ولا تأخيراً، ومن يعمل فيه يأخذ يوماً إضافياً.</p>
+  <figure class="pic"><img src="guide-hr-img/h-holidays.jpg" alt="الإجازات الرسمية" loading="lazy"><figcaption>Public holidays</figcaption></figure>
+</div>
+
+<div class="card part"><h2>الجزء الرابع — الرواتب</h2><p>Payroll: دورة الرواتب من ٢١ إلى ٢٠</p></div>
+
+<div class="card">
+  <h2><span class="num">٢٢</span> دورة الرواتب الشهرية — قائمة التحقق</h2>
+  <ol>
+    <li><b>خلال الشهر:</b> قرارات الإجازات والأذونات والمأموريات، الانصراف المطلوب تسجيله، وتصحيح الأيام الناقصة (تقارير «Missing punches to correct» و«Open and forgotten check-ins»).</li>
+    <li><b>المبالغ المتغيرة:</b> القيم الشهرية، وإرسال بدل المشروع للموافقة، والجزاءات والسلف.</li>
+    <li><b>بعد يوم ٢٠:</b> صفحة الرواتب ← <span class="b">📝 Authorize payroll</span> (الموارد البشرية). النافذة تعرض ما يمنع الاعتماد بعد.</li>
+    <li><b>الترحيل:</b> مسؤول النظام أو المالية — <b>شخص آخر</b> — يضغط <span class="b">✔ Post &amp; lock payroll</span>. بعد الترحيل يُقفل الشهر نهائياً ولا يتغير شيء فيه.</li>
+    <li>إذا تغيّر شيء بعد الاعتماد، تعود القسائم المتأثرة إلى «مسودة» وتعتمدها الموارد البشرية مرة أخرى.</li>
+  </ol>
+  <div class="note">تغيير الراتب يطبق على دورات كاملة (الحزمة السارية في آخر يوم من الدورة). الضرائب لا تُحسب في الرواتب. قبل أول رواتب حقيقية يجب تحميل الرواتب الأساسية الحقيقية وتحديد تاريخ بدء احتساب الغياب في الإعدادات.</div>
+</div>
+
+<div class="card">
+  <h2><span class="num">٢٣</span> القيم الشهرية</h2>
+  <ul>
+    <li><b dir="ltr">Payroll → Monthly Entries</b>: اختر العنصر (بدل مشروع، بدل انتقال، حافز…)، ثم <span class="b">+ Add employee</span> واكتب المبلغ — أو <span class="b">📋 Paste from Excel</span> (الكود، المبلغ، المشروع). ثم <span class="b">Save changes</span> — يُحفظ الكل أو لا شيء.</li>
+    <li>«By project» لإدخال مبالغ مشروع واحد. <span class="b">+ New variable element</span> لعنصر جديد.</li>
+    <li>أسفل الصفحة: مبالغ أدخلها زملاء مكلّفون ووافق عليها المدير — مع <b>فحص الحضور لكل يوم</b> (هل حضر في هذا المشروع؟ وخريطة التسجيلات) — للموافقة أو الرفض.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-monthly.jpg" alt="القيم الشهرية" loading="lazy"><figcaption>Monthly Entries</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٢٤</span> بدل المشروع التلقائي</h2>
+  <ul>
+    <li><b dir="ltr">Payroll → Project allowance rules</b>: <span class="b">+ New rule</span> — مبلغ يومي لموظف أو مسمى وظيفي في مشروع (أو أي مشروع). يُحسب من أيام الحضور في المشروع.</li>
+    <li><b dir="ltr">Payroll → Allowance approvals</b>: <span class="b">📤 Send this cycle for approval</span> يرسله للمديرين المباشرين؛ بعد موافقتهم <span class="b">✔ Approve all waiting for HR</span>. يُصرف المبلغ المعتمد فقط.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-parrules.jpg" alt="قواعد بدل المشروع" loading="lazy"><figcaption>١ — Project allowance rules</figcaption></figure>
+  <figure class="pic"><img src="guide-hr-img/h-approvals.jpg" alt="موافقات البدل" loading="lazy"><figcaption>٢ — Allowance approvals</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٢٥</span> الجزاءات</h2>
+  <p style="margin:0"><b dir="ltr">Payroll → Penalties</b>: <span class="b">+ Record penalty</span> — تاريخ الواقعة، شهر الخصم، النوع (مبلغ أو أيام أو ساعات) والسبب. الأيام والساعات تُحسب بأجر الموظف اليومي وأجر الساعة. جزاءات المديرين تأتي بعد موافقة عضو مجلس الإدارة من صفحة صوت الموظف.</p>
+  <figure class="pic"><img src="guide-hr-img/h-penalties.jpg" alt="الجزاءات" loading="lazy"><figcaption>Penalties</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٢٦</span> السلف</h2>
+  <ul>
+    <li><b dir="ltr">Payroll → Staff Loans</b>: <span class="b">+ New Loan</span> — المبلغ، عدد الأشهر، وأول شهر خصم.</li>
+    <li>في صف السلفة: ⏸️ تأجيل قسط شهر (السلفة تطول شهراً)، ⏹ إيقاف باقي الأقساط (يُخصم الباقي في شهر الإيقاف، أو يُسوّى في الحسابات)، ⊘ إلغاء مع السبب.</li>
+    <li>الموظف المستقيل يُخصم باقي سلفته في آخر رواتب، دون أن يصبح الصافي سالباً.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-loans.jpg" alt="السلف" loading="lazy"><figcaption>Staff Loans</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٢٧</span> تشغيل الرواتب</h2>
+  <ul>
+    <li><b dir="ltr">Payroll → Payroll Run</b>: الرواتب محسوبة لحظياً من الحضور والقيم والجزاءات والسلف. اضغط أي صف لقسيمة الموظف الكاملة. <span class="b">⊞ Expanded view</span> يعرض عموداً لكل عنصر.</li>
+    <li>السطر في الأعلى يوضح الحالة: مسودة / معتمدة (لم تُرحّل بعد) / قسائم تغيّرت بعد الاعتماد.</li>
+    <li><span class="b">📝 Authorize payroll</span> (الموارد البشرية) ثم <span class="b">✔ Post &amp; lock payroll</span> (مسؤول النظام أو المالية). الحسابات تُعاد في قاعدة البيانات ويجب أن تطابق ما على الشاشة.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-payroll.jpg" alt="تشغيل الرواتب" loading="lazy"><figcaption>Payroll Run</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٢٨</span> سجل الرواتب</h2>
+  <p style="margin:0"><b dir="ltr">Payroll → Payroll history</b>: كل شهر مُرحّل — سجل دائم لا يتغير. اختر الشهر لرؤية القسائم وتصديرها.</p>
+  <figure class="pic"><img src="guide-hr-img/h-history.jpg" alt="سجل الرواتب" loading="lazy"><figcaption>Payroll history</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٢٩</span> حاسبة الصافي والإجمالي</h2>
+  <p style="margin:0"><b dir="ltr">Payroll → Net ↔ Gross calculator</b>: ضريبة كسب العمل والتأمينات وصندوق الشهداء للعروض والمفاوضات — لا تغيّر الرواتب. فيها أيضاً حساب لعدة موظفين بالنسخ من Excel، وضريبة من الدخل الخاضع، ومراجعة ملف التسويات الشهري.</p>
+  <figure class="pic"><img src="guide-hr-img/h-calc.jpg" alt="حاسبة الصافي والإجمالي" loading="lazy"><figcaption>Net ↔ Gross calculator</figcaption></figure>
+</div>
+
+<div class="card part"><h2>الجزء الخامس — التواصل والسجلات</h2><p>الإعلانات، صوت الموظف، المشروعات، التقارير</p></div>
+
+<div class="card">
+  <h2><span class="num">٣٠</span> الإعلانات والقرارات</h2>
+  <p style="margin:0"><b dir="ltr">Workforce → Announcements</b>: اختر إعلان أو قرار إداري، الجمهور (الكل أو قسم)، العنوان والنص ومرفق اختياري (PDF، صورة، Word أو Excel)، ثم <span class="b">📢 Publish</span>. يظهر في تبويب الأخبار على الهواتف مع إشعار، والجدول يعرض عدد من قرأه.</p>
+  <figure class="pic"><img src="guide-hr-img/h-news.jpg" alt="الإعلانات" loading="lazy"><figcaption>Announcements &amp; decisions</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٣١</span> صوت الموظف</h2>
+  <p style="margin:0"><b dir="ltr">Workforce → Employee voice</b>: الشكاوى والاقتراحات (يمكن أن تكون بدون اسم)، طلبات المديرين للتعيين والتدريب، الجزاءات والحوافز والعناصر المتغيرة بعد عضو مجلس الإدارة، وتغييرات الرواتب الثابتة. اضغط الصف للرد أو القرار. الحالات المغلقة تبقى محفوظة.</p>
+  <figure class="pic"><img src="guide-hr-img/h-voice.jpg" alt="صوت الموظف" loading="lazy"><figcaption>Employee voice</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٣٢</span> المشروعات</h2>
+  <p style="margin:0"><b dir="ltr">Workforce → Projects</b>: قائمة المشروعات تُحدّث من نظام ERP كل ليلة (أوامر البيع المفتوحة والحديثة)، أو اضغط <span class="b">↻ Fetch from ERP now</span>. لا يُحذف مشروع — غيّر حالته إلى Inactive أو Completed فيتوقف ظهوره في تسجيل الحضور.</p>
+  <figure class="pic"><img src="guide-hr-img/h-projects.jpg" alt="المشروعات" loading="lazy"><figcaption>Projects &amp; Cost Centres</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٣٣</span> الرفع الجماعي</h2>
+  <ol>
+    <li><b dir="ltr">Workforce → Bulk upload</b>: اختر ما ترفعه (موظفون، حضور، إجازات، أرصدة، أذونات، جزاءات، إجازات رسمية، تكليف مشروعات، خطوط تبعية، الحزمة الثابتة).</li>
+    <li><span class="b">⬇ Download template</span>، املأه في Excel، ارفعه، وراجع المعاينة.</li>
+    <li>احفظ — <b>يُحفظ الملف كله أو لا شيء</b>؛ الصفوف المرفوضة تظهر مع السبب. صفوف الحزمة الثابتة تصبح طلبات لعضو مجلس الإدارة.</li>
+  </ol>
+  <figure class="pic"><img src="guide-hr-img/h-bulk.jpg" alt="الرفع الجماعي" loading="lazy"><figcaption>Bulk upload</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٣٤</span> التقارير</h2>
+  <ul>
+    <li><span class="b">Reports</span>: ٤١ تقريراً في مجموعات (الحضور، الإجازات، الرواتب، الموارد البشرية، المشروعات والتكلفة). اختر التقرير من القائمة في الأعلى.</li>
+    <li>حدد الفترة: من / إلى، أو <span class="b">Today</span> أو <span class="b">This payroll cycle</span> أو <span class="b">Previous cycle</span>. مربع تصفية تحت كل عمود، و<span class="b">☰ Columns</span> للأعمدة.</li>
+    <li><span class="b">⬇ Excel</span> أو <span class="b">⬇ CSV</span> لكل الصفوف. يحدد مسؤول النظام التقارير المتاحة لكل حساب.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-reports.jpg" alt="التقارير" loading="lazy"><figcaption>Reports</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">٣٥</span> الملغى والمغلق</h2>
+  <p style="margin:0"><b dir="ltr">Config → Cancelled &amp; closed</b>: كل ما أُلغي أو أُغلق — من ومتى ولماذا. السجلات المغلقة محفوظة كاملة ولا تتغير أبداً.</p>
+  <figure class="pic"><img src="guide-hr-img/h-closed.jpg" alt="الملغى والمغلق" loading="lazy"><figcaption>Cancelled &amp; closed</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2>للمساعدة</h2>
+  <p style="margin:0">أدلة الموظفين والمديرين: <b dir="ltr">app.petrokima-hr.com/guide-employees.html</b> و<b dir="ltr">app.petrokima-hr.com/guide-managers.html</b>. أي خطأ في النظام: أبلغ مسؤول النظام مع صورة الشاشة.</p>
+</div>
+</section>
+
+<!-- ═══════════════════════════ English ═══════════════════════════ -->
+<section class="lang en" id="en" lang="en" dir="ltr">
+
+<div class="card trial">
+  <h2>Trial period</h2>
+  <p style="margin:0">The system is in a <b>trial period</b>. <b>Keep using the current system as usual</b> (fingerprint machine, payroll and today's procedures) <b>alongside the new system</b>, until announced otherwise.</p>
+</div>
+
+<div class="card">
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li>Signing in and the 6-digit code</li><li>The menu and who sees what</li><li>How every page works</li><li>Dashboard</li>
+    <li>Employees</li><li>The employee window</li><li>Reporting lines</li><li>Exception rule</li><li>Attendance rules</li><li>Project assignments</li>
+    <li>HR alerts</li><li>Data requests</li><li>Users &amp; roles</li>
+    <li>Attendance</li><li>Check-outs to record</li><li>Location checks</li><li>Permissions</li><li>Vacations</li><li>Outside missions</li>
+    <li>HR requests and business cards</li><li>Public holidays</li>
+    <li>The monthly payroll cycle</li><li>Monthly Entries</li><li>Project Allowance</li><li>Penalties</li><li>Staff loans</li><li>Payroll Run</li>
+    <li>Payroll history</li><li>Net ↔ Gross calculator</li>
+    <li>Announcements</li><li>Employee voice</li><li>Projects</li><li>Bulk upload</li><li>Reports</li><li>Cancelled &amp; closed</li>
+  </ol>
+</div>
+
+<div class="card part"><h2>Part 1 — Getting started</h2><p>Signing in, the menu and how pages work</p></div>
+
+<div class="card">
+  <h2><span class="num">1</span> Signing in and the 6-digit code</h2>
+  <ol>
+    <li>Open <b>hr.petrokima-hr.com</b> in Chrome, Edge or Firefox. Type your employee code and password, then click <span class="b">Sign in</span>.</li>
+    <li>HR and administrator accounts need <b>two-step sign-in</b>: open the authenticator app on your phone (Google or Microsoft Authenticator) and type the 6-digit code. The first time you scan a QR code. The window closes after 5 minutes without a code.</li>
+    <li>Without the code your account works only as an ordinary employee account. Lost your phone? Ask the administrator to reset your two-step sign-in.</li>
+    <li>You are signed out automatically after 10 minutes without use (with a one-minute warning). F5 keeps you on the same page.</li>
+  </ol>
+  <figure class="pic small"><img src="guide-hr-img/h-code.jpg" alt="The 6-digit code window" loading="lazy"><figcaption>The code window after the password</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">2</span> The menu and who sees what</h2>
+  <p style="margin:0">At the top: <span class="b">Dashboard</span> and <span class="b">Reports</span>, then three drop-down lists: <b>Workforce</b> (employees, attendance, requests), <b>Payroll</b> and <b>Config</b> (settings and users). A red number next to a list = what waits for you. <span class="b">🙋 Me</span> opens your own self-service (your requests, attendance, payslips).</p>
+  <table class="roles">
+    <tr><th>Role</th><th>Sees and does</th></tr>
+    <tr><td>HR</td><td>All employee, attendance and request pages, Monthly Entries, penalties and loans, and authorizes the payroll.</td></tr>
+    <tr><td>HR officer</td><td>The same employee, attendance and request data, <b>without any pay figures</b> (no payroll or loans pages; penalties in days and hours only).</td></tr>
+    <tr><td>Administrator / Finance</td><td>Settings, <b>posting and locking</b> the payroll after HR authorized it, rights and the audit log.</td></tr>
+  </table>
+  <div class="note">Nobody decides his own request: your own row shows "Your own" instead of the decision buttons. The administrator can also hide particular pages from a particular login.</div>
+</div>
+
+<div class="card">
+  <h2><span class="num">3</span> How every page works</h2>
+  <ul>
+    <li><span class="b">⬇ Excel</span> on every page exports what you see. Each list has department and unit filters and a status box with counts.</li>
+    <li>A table wider than the screen shows <span class="b">↔ Fit width</span> above it to shrink it.</li>
+    <li>Dates are typed day, month, year (26102026 or 26/10/2026), or type 0 then Tab for today, or open the 📅 calendar. An impossible date turns red and is not saved.</li>
+    <li><b>Nothing is ever deleted:</b> transactions (vacations, permissions, penalties, loans, requests) are cancelled with ⊘ and a reason and stay on record; everything else is closed and kept on the <span class="b">Cancelled &amp; closed</span> page.</li>
+    <li>If a colleague changed the same record after you opened it, the save is refused and the latest version is shown — make your change again and save.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2><span class="num">4</span> Dashboard</h2>
+  <ul>
+    <li>Coloured banners for everything waiting: vacations, permissions, requests, location warnings, contract and ID alerts — click a banner to open its page.</li>
+    <li>Cards: active employees, logged today, projects, and the net payroll calculated live.</li>
+    <li><span class="b">+ Log Attendance</span> adds a hand entry; <span class="b">Payroll Run</span> opens the payroll.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-dashboard.jpg" alt="Dashboard" loading="lazy"><figcaption>Dashboard</figcaption></figure>
+</div>
+
+<div class="card part"><h2>Part 2 — Employees</h2><p>Workforce: employee data and the organisation</p></div>
+
+<div class="card">
+  <h2><span class="num">5</span> Employees</h2>
+  <ul>
+    <li><b>Workforce → Employees</b>: the employee register. Click a column heading to sort, type in the box under it to filter, and <span class="b">☰ Columns</span> to choose columns (36 in all).</li>
+    <li>Click a row to open the employee window, or <span class="b">+ Add Employee</span> for a new one (the next code is suggested).</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-employees.jpg" alt="Employee register" loading="lazy"><figcaption>Employees</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">6</span> The employee window</h2>
+  <ul>
+    <li>Required fields carry a red <b>*</b>, and a list of what is missing shows when the window opens. A new employee cannot be saved with gaps.</li>
+    <li>The national ID is exactly 14 digits and fills the birth date. Probation end = employment date + 3 months, contract end = one year from its start (not Permanent) — automatic when left empty.</li>
+    <li>Department, unit, job, university and college are lists; choose "➕ Other" for a new value.</li>
+    <li><b>Salary and fixed elements are not changed directly:</b> click <span class="b">💼 Request a fixed pay change</span> — the request goes to the board member and applies, after approval, from the start of a whole payroll cycle.</li>
+    <li><span class="b">📝 Ask employee to update data</span> asks the employee to complete his data from his phone. <span class="b">Reset phone</span> when the employee changes phones.</li>
+    <li>Also in the window: the leave balance, <span class="b">🎓 Certificates</span>, <span class="b">📜 Employment history</span> (leaving and re-employment) and his attendance rule. Then <span class="b">Save</span>.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-empwin.jpg" alt="The employee window" loading="lazy"><figcaption>The employee window</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">7</span> Reporting lines</h2>
+  <p style="margin:0"><b>Workforce → Reporting lines</b>: employees without a direct manager are listed first. Tick them, choose the manager, then <span class="b">Assign to selected</span>. The direct manager approves his team's requests — keep this page complete.</p>
+  <figure class="pic"><img src="guide-hr-img/h-reporting.jpg" alt="Reporting lines" loading="lazy"><figcaption>Reporting lines</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">8</span> Exception rule and site staff</h2>
+  <ul>
+    <li><b>Workforce → Exception rule</b>: employees on it get no delay deduction and no overtime (e.g. general managers).</li>
+    <li>Switch the list to <b>"Site staff"</b>: site staff must check in at a project, and their fingerprint-machine punches are not counted.</li>
+    <li>Tick employees, then <span class="b">Add selected</span>, or <span class="b">Remove selected</span>.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-exempt.jpg" alt="Exception rule" loading="lazy"><figcaption>Exception rule</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">9</span> Attendance rules</h2>
+  <ul>
+    <li><b>Workforce → Attendance rules</b>: working hours, flexible hours, days off, and what an absent day or a missing punch costs. <span class="b">+ New rule</span> for a new one.</li>
+    <li><span class="b">+ Assign a rule</span>: to the whole company, a department, a unit or one employee, permanent or temporary (e.g. Ramadan — the normal rule comes back by itself afterwards).</li>
+    <li>They affect pay only from the month set in Settings "Attendance rules apply to pay from"; before that the company rule applies.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-attrules.jpg" alt="Attendance rules" loading="lazy"><figcaption>Attendance rules</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">10</span> Project assignments</h2>
+  <p style="margin:0"><b>Workforce → Project assignments</b>: an employee with assigned projects sees only those on his phone and cannot check in elsewhere. Tick the employees, type the project, then <b>Add to ticked</b>. Direct managers can also assign their team from the phone.</p>
+  <figure class="pic"><img src="guide-hr-img/h-assign.jpg" alt="Project assignments" loading="lazy"><figcaption>Project assignments</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">11</span> HR alerts</h2>
+  <ul>
+    <li><b>Workforce → HR alerts</b>: contracts ending, probation ending, national IDs, certificates and disability cards expiring. The direct manager's recommendation shows in its column.</li>
+    <li>Contracts: <span class="b">Renew 1 year</span> or <span class="b">Not renewing</span>. Probation: <span class="b">Confirm</span> or <span class="b">Do not confirm</span>.</li>
+    <li>National IDs: <span class="b">📄 Request new ID from all listed</span> — the employee sends a photo of the new card from his phone; you check it and accept it with the new expiry date.</li>
+    <li>HR and the managers also receive a daily alerts e-mail.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-hralerts.jpg" alt="HR alerts" loading="lazy"><figcaption>HR alerts</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">12</span> Data requests</h2>
+  <ul>
+    <li><b>Workforce → Data requests</b>: <span class="b">📝 New request</span> — choose a department and unit or codes, the fields and a message. The employee answers from his phone.</li>
+    <li>Personal mobile, e-mail and address are saved at once; the other fields wait for your review (accept, or return with a note).</li>
+    <li>The table "✏️ Changes made by employees" shows what employees changed themselves — <span class="b">✓ Mark all shown as seen</span> once checked.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-dreq.jpg" alt="Data requests" loading="lazy"><figcaption>Data requests</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">13</span> Users &amp; roles — unblocking and passwords</h2>
+  <ul>
+    <li><b>Config → Users &amp; roles</b>: employee logins. A blocked login (wrong year-of-birth answers, or switched off) — unblock it.</li>
+    <li><span class="b">Reset password</span>: gives a temporary password (an empty box = the standard first password). <span class="b">🎲 Random password</span> makes a random one, shown once.</li>
+    <li>The card <b>"🔑 Asked for a new password"</b> lists who asked for help on the "Forgot your password?" screen — it closes by itself after a reset.</li>
+    <li>Roles and staff logins are changed by the administrator only.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-users.jpg" alt="Users and roles" loading="lazy"><figcaption>Users &amp; roles</figcaption></figure>
+</div>
+
+<div class="card part"><h2>Part 3 — Attendance and requests</h2><p>Workforce: daily attendance and request decisions</p></div>
+
+<div class="card">
+  <h2><span class="num">14</span> Attendance</h2>
+  <ul>
+    <li><b>Workforce → Attendance</b>: one record per employee per day, with its source (📱 phone, 🖐 machine, ✍ hand entry) and project lines.</li>
+    <li><span class="b">+ Add Entry</span> adds a day by hand, or click a row to edit it. A day showing <b>"⚠ missing"</b> lacks a check-out: type the out time and save — the payroll cannot be authorized while such days remain.</li>
+    <li><span class="b">🖐 Import fingerprint machine</span>: upload the fingerprint machine's file (ZKTeco). Phone and machine on the same day are combined; a hand entry is never overwritten.</li>
+    <li>The <span class="b">📅 Calendar</span> tab: one employee's month or week with the payroll-month totals. To cancel a day use ⊘ with a reason.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-attendance.jpg" alt="Attendance" loading="lazy"><figcaption>1 — Attendance: Records</figcaption></figure>
+  <figure class="pic"><img src="guide-hr-img/h-attendance-cal.jpg" alt="Attendance calendar" loading="lazy"><figcaption>2 — Attendance: Calendar</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">15</span> Check-outs to record</h2>
+  <p style="margin:0"><b>Workforce → Check-outs to record</b>: employees who tried to check out away from their office or site, or left while still checked in, with their message. Adjust the time and click <span class="b">✓ Record</span>, or <span class="b">✕ Reject</span> with a reason. The employee is notified.</p>
+  <figure class="pic"><img src="guide-hr-img/h-coreq.jpg" alt="Check-outs to record" loading="lazy"><figcaption>Check-outs to record</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">16</span> Location checks</h2>
+  <ul>
+    <li><b>Workforce → Location checks</b>: the rules (set by the administrator): refuse or warn outside the site, the site radius, Android app required, the oldest app version allowed.</li>
+    <li>🧭 who may check in away from his office or site (e.g. directors), and 📍 who may set project locations from his phone.</li>
+    <li>The warnings list (outside the site, fake-location app, phone clock changed…) with map links, and <span class="b">📌 Set as site point</span> to take a site's point from a genuine check-in.</li>
+    <li>Site points (latitude, longitude, radius), offices and each office's employees.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-locations.jpg" alt="Location checks" loading="lazy"><figcaption>Location checks</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">17</span> Permissions</h2>
+  <p style="margin:0"><b>Workforce → Permissions</b>: late-arrival and early-leave permissions (a limited number per payroll month, up to 2 hours each). The direct manager's step shows under each request. Click <span class="b">Decide</span> — the window shows the actual day (late and early hours). <span class="b">+ New request</span> for a permission entered by HR.</p>
+  <figure class="pic"><img src="guide-hr-img/h-permissions.jpg" alt="Permissions" loading="lazy"><figcaption>Permissions</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">18</span> Vacations</h2>
+  <ul>
+    <li><b>Workforce → Vacations</b>: a vacation reaches HR after the direct manager approved it — <span class="b">Approve</span> or <span class="b">Reject</span>. Click the row for the balance details.</li>
+    <li><span class="b">+ Add vacation</span> for one entered by HR. The annual balance is calculated by the system: 15 days in the first year, 21 after, 30 after 10 insured years or from age 50; emergency (casual) 7 days.</li>
+    <li>Opening balances: Bulk upload → "Leave balances (left on a date)".</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-leaves.jpg" alt="Vacations" loading="lazy"><figcaption>Vacations</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">19</span> Outside missions</h2>
+  <p style="margin:0"><b>Workforce → Missions</b>: a mission reaches HR after the direct manager — <span class="b">✓ Approve</span> or <span class="b">✕ Reject</span>. An approved mission day has no late or early-leave deduction (the employee still checks in on the phone). <span class="b">+ Add a mission</span> adds one directly for one or more employees (the manager is told).</p>
+  <figure class="pic"><img src="guide-hr-img/h-missions.jpg" alt="Missions" loading="lazy"><figcaption>Missions</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">20</span> HR requests and business cards</h2>
+  <ul>
+    <li><b>Workforce → HR requests</b>: letters, certificates, payslip copies and more — click <span class="b">Handle</span>, write the reply and set the status.</li>
+    <li>The 🪪 Business cards part: after the manager's approval, prepare the card details in English and send them to the employee to confirm; then they go to the person who prints.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-hrreq.jpg" alt="HR requests" loading="lazy"><figcaption>HR requests</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">21</span> Public holidays</h2>
+  <p style="margin:0"><b>Config → Public holidays</b>: <span class="b">+ Add holiday</span>. A public holiday is never counted as absence or lateness, and anyone who works on it gets an extra day.</p>
+  <figure class="pic"><img src="guide-hr-img/h-holidays.jpg" alt="Public holidays" loading="lazy"><figcaption>Public holidays</figcaption></figure>
+</div>
+
+<div class="card part"><h2>Part 4 — Payroll</h2><p>Payroll: the cycle from the 21st to the 20th</p></div>
+
+<div class="card">
+  <h2><span class="num">22</span> The monthly payroll cycle — checklist</h2>
+  <ol>
+    <li><b>During the month:</b> decide vacations, permissions and missions, record check-outs, and fix missing check-outs (reports "Missing punches to correct" and "Open and forgotten check-ins").</li>
+    <li><b>Variable amounts:</b> Monthly Entries, send the Project Allowance for approval, penalties and loans.</li>
+    <li><b>After the 20th:</b> Payroll Run → <span class="b">📝 Authorize payroll</span> (HR). The window lists anything that still blocks it.</li>
+    <li><b>Posting:</b> the administrator or Finance — <b>a different person</b> — clicks <span class="b">✔ Post &amp; lock payroll</span>. Once posted, the month is locked for good.</li>
+    <li>If something changes after authorizing, the affected payslips go back to draft and HR authorizes again.</li>
+  </ol>
+  <div class="note">Salary changes apply to whole cycles (the package in force on the cycle's last day). Payroll taxes are not calculated. Before the first real payroll, the real basic salaries must be loaded and the date from which absences count must be set in Settings.</div>
+</div>
+
+<div class="card">
+  <h2><span class="num">23</span> Monthly Entries</h2>
+  <ul>
+    <li><b>Payroll → Monthly Entries</b>: choose the element (project allowance, transport allowance, incentive…), then <span class="b">+ Add employee</span> and type the amount — or <span class="b">📋 Paste from Excel</span> (code, amount, project). Then <span class="b">Save changes</span> — all saved or nothing.</li>
+    <li>"By project" enters one project's amounts. <span class="b">+ New variable element</span> for a new element.</li>
+    <li>At the bottom: amounts entered by chosen colleagues and approved by the manager — with an <b>attendance check per day</b> (was he at this project? and a map of the check-ins) — to approve or reject.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-monthly.jpg" alt="Monthly Entries" loading="lazy"><figcaption>Monthly Entries</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">24</span> Automatic Project Allowance</h2>
+  <ul>
+    <li><b>Payroll → Project allowance rules</b>: <span class="b">+ New rule</span> — a daily amount for an employee or a job title at a project (or any project). It is calculated from the days recorded at the project.</li>
+    <li><b>Payroll → Allowance approvals</b>: <span class="b">📤 Send this cycle for approval</span> sends it to the direct managers; after their approval, <span class="b">✔ Approve all waiting for HR</span>. Only approved amounts are paid.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-parrules.jpg" alt="Project allowance rules" loading="lazy"><figcaption>1 — Project allowance rules</figcaption></figure>
+  <figure class="pic"><img src="guide-hr-img/h-approvals.jpg" alt="Allowance approvals" loading="lazy"><figcaption>2 — Allowance approvals</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">25</span> Penalties</h2>
+  <p style="margin:0"><b>Payroll → Penalties</b>: <span class="b">+ Record penalty</span> — the incident date, the payroll month, the kind (amount, days or hours) and the reason. Days and hours use the employee's own daily and hour pay. Managers' penalty requests arrive after the board member's approval, on the Employee voice page.</p>
+  <figure class="pic"><img src="guide-hr-img/h-penalties.jpg" alt="Penalties" loading="lazy"><figcaption>Penalties</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">26</span> Staff loans</h2>
+  <ul>
+    <li><b>Payroll → Staff Loans</b>: <span class="b">+ New Loan</span> — the amount, the number of months and the first deduction month.</li>
+    <li>On a loan's row: ⏸️ postpone one month's instalment (the loan runs a month longer), ⏹ stop the remaining instalments (the rest is deducted in the stop month, or settled in the accounting system), ⊘ cancel with a reason.</li>
+    <li>An employee who leaves repays the rest of his loan in his final payroll, without his net going below zero.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-loans.jpg" alt="Staff loans" loading="lazy"><figcaption>Staff Loans</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">27</span> Payroll Run</h2>
+  <ul>
+    <li><b>Payroll → Payroll Run</b>: the payroll calculated live from attendance, entries, penalties and loans. Click a row for the employee's full payslip. <span class="b">⊞ Expanded view</span> shows a column per element.</li>
+    <li>The line at the top gives the status: draft / authorized (not posted yet) / payslips changed since authorizing.</li>
+    <li><span class="b">📝 Authorize payroll</span> (HR), then <span class="b">✔ Post &amp; lock payroll</span> (administrator or Finance). The database recalculates everything and must agree with the screen.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-payroll.jpg" alt="Payroll Run" loading="lazy"><figcaption>Payroll Run</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">28</span> Payroll history</h2>
+  <p style="margin:0"><b>Payroll → Payroll history</b>: every posted month — a permanent record nobody can change. Choose a month to see and export its payslips.</p>
+  <figure class="pic"><img src="guide-hr-img/h-history.jpg" alt="Payroll history" loading="lazy"><figcaption>Payroll history</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">29</span> Net ↔ Gross calculator</h2>
+  <p style="margin:0"><b>Payroll → Net ↔ Gross calculator</b>: wage tax, social insurance and the martyrs' fund for offers and negotiations — it does not change the payroll. Also: many employees at once pasted from Excel, tax from taxable income, and a check of the monthly wage-tax settlement workbook.</p>
+  <figure class="pic"><img src="guide-hr-img/h-calc.jpg" alt="Net and gross calculator" loading="lazy"><figcaption>Net ↔ Gross calculator</figcaption></figure>
+</div>
+
+<div class="card part"><h2>Part 5 — Communication and records</h2><p>Announcements, employee voice, projects, reports</p></div>
+
+<div class="card">
+  <h2><span class="num">30</span> Announcements and decisions</h2>
+  <p style="margin:0"><b>Workforce → Announcements</b>: choose announcement or administrative decision, who sees it (everyone or a department), the title, the text and an optional attachment (PDF, picture, Word or Excel), then <span class="b">📢 Publish</span>. It appears on the phones' News tab with a notification; the table shows how many read it.</p>
+  <figure class="pic"><img src="guide-hr-img/h-news.jpg" alt="Announcements" loading="lazy"><figcaption>Announcements &amp; decisions</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">31</span> Employee voice</h2>
+  <p style="margin:0"><b>Workforce → Employee voice</b>: complaints and suggestions (possibly anonymous), managers' hiring and training requests, penalties, incentives and variable elements after the board member, and fixed pay changes. Click a row to answer or decide. Closed cases are kept.</p>
+  <figure class="pic"><img src="guide-hr-img/h-voice.jpg" alt="Employee voice" loading="lazy"><figcaption>Employee voice</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">32</span> Projects</h2>
+  <p style="margin:0"><b>Workforce → Projects</b>: the project list is updated from the ERP every night (open and recent sales orders), or click <span class="b">↻ Fetch from ERP now</span>. A project is never deleted — set its status to Inactive or Completed and it is no longer offered for check-in.</p>
+  <figure class="pic"><img src="guide-hr-img/h-projects.jpg" alt="Projects" loading="lazy"><figcaption>Projects &amp; Cost Centres</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">33</span> Bulk upload</h2>
+  <ol>
+    <li><b>Workforce → Bulk upload</b>: choose what you upload (employees, attendance, vacations, leave balances, permissions, penalties, public holidays, project assignments, reporting lines, the fixed package).</li>
+    <li><span class="b">⬇ Download template</span>, fill it in Excel, upload it and check the preview.</li>
+    <li>Save — <b>the whole file is saved or nothing</b>; refused rows are listed with the reason. Fixed-package rows become requests to the board member.</li>
+  </ol>
+  <figure class="pic"><img src="guide-hr-img/h-bulk.jpg" alt="Bulk upload" loading="lazy"><figcaption>Bulk upload</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">34</span> Reports</h2>
+  <ul>
+    <li><span class="b">Reports</span>: 41 reports in groups (attendance, vacations, payroll, HR, projects and cost). Choose one from the list at the top.</li>
+    <li>Set the period: from / to, or <span class="b">Today</span>, <span class="b">This payroll cycle</span>, <span class="b">Previous cycle</span>. A filter box under every column, and <span class="b">☰ Columns</span> for the columns.</li>
+    <li><span class="b">⬇ Excel</span> or <span class="b">⬇ CSV</span> for all rows. The administrator decides which reports each login may see.</li>
+  </ul>
+  <figure class="pic"><img src="guide-hr-img/h-reports.jpg" alt="Reports" loading="lazy"><figcaption>Reports</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2><span class="num">35</span> Cancelled &amp; closed</h2>
+  <p style="margin:0"><b>Config → Cancelled &amp; closed</b>: everything cancelled or closed — who, when and why. Closed records are kept in full and can never be changed.</p>
+  <figure class="pic"><img src="guide-hr-img/h-closed.jpg" alt="Cancelled and closed" loading="lazy"><figcaption>Cancelled &amp; closed</figcaption></figure>
+</div>
+
+<div class="card">
+  <h2>Help</h2>
+  <p style="margin:0">The employees' and managers' guides: <b>app.petrokima-hr.com/guide-employees.html</b> and <b>app.petrokima-hr.com/guide-managers.html</b>. A fault in the system: tell the administrator, with a screenshot.</p>
+</div>
+</section>
+
+</main>
+<footer>أسئلة؟ تواصل مع مسؤول النظام · Questions? Contact the system administrator · Petrokima Engineering &amp; Contracting<br><span style="font-size:12px">الصور من التطبيق الحقيقي بأسماء تجريبية · Screenshots from the real app with sample names</span></footer>
+</body>
+</html>

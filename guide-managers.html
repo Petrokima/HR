@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petrokima HR — دليل المديرين · Managers' guide</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<link href="fonts/cairo.css?v=5.3.0" rel="stylesheet">
+<!-- Line managers' guide (30 Nov 2026) — replaces managers.html: the ✅ Approvals tab on the phone (team requests, missions,
+     team projects, HR alerts, project allowance, monthly amounts, business cards, requests to HR) and ✅ Team approvals /
+     👥 Team attendance on the computer. Two complete halves (Arabic, then English) so the same page prints as the PDF
+     (tests/tools/make-guide-pdfs.js → guides/guide-managers.pdf). Screenshots: the real apps with SAMPLE names, made by
+     tests/tools/make-guide-shots.js managers. -->
+<style>
+:root{--red:#E93326;--navy:#02102B;--ink:#1c2333;--muted:#5d6678;--line:#e3e6ec;--bg:#f5f6f8;--card:#fff;--soft:#fdecea;--ok:#e8f6ee;--okline:#1f9d55}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff;padding:22px 0 26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{background:#fff;color:var(--red);font-weight:800;letter-spacing:.5px;padding:6px 14px;border-radius:10px;font-size:18px}
+.jump{display:flex;gap:8px;flex-wrap:wrap}
+.jump a{color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 14px;text-decoration:none;font-size:14px}
+h1{font-size:27px;line-height:1.35;margin:16px 0 6px}
+.sub{color:#c9cfdb;margin:0}
+main{padding:20px 0 30px}
+section.lang{margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+h2{font-size:21px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+h3{font-size:17px;margin:14px 0 6px}
+.num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+ol,ul{margin:6px 0 0;padding-inline-start:22px}
+li{margin:4px 0}
+.b{display:inline-block;background:#eef1f6;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-weight:700;white-space:nowrap}
+.note{background:var(--soft);border-inline-start:4px solid var(--red);border-radius:10px;padding:10px 14px;margin:12px 0 0}
+.trial{background:#fff7d6;border-color:#f0d78a}
+.trial h2{color:#7a5a00}
+.good{background:var(--ok);border-inline-start:4px solid var(--okline);border-radius:10px;padding:10px 14px;margin:12px 0 0}
+.toc{columns:2;column-gap:28px;margin:6px 0 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:14px 0 0}
+.dshots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 0}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.5}
+figure.wide{grid-column:1/-1}
+@media (max-width:640px){.b{white-space:normal}.shots{grid-template-columns:1fr 1fr}.dshots{grid-template-columns:1fr}.toc{columns:1}h1{font-size:23px}}
+section.en{direction:ltr;text-align:left}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:6px 16px 30px}
+@page{size:A4;margin:12mm}
+@media print{
+  body{background:#fff;font-size:12.5px;line-height:1.55}
+  header{padding:12px 0 14px;border-radius:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .jump{display:none}
+  h1{font-size:21px;margin:8px 0 4px}
+  main{padding:10px 0 0}
+  .card{break-inside:auto;padding:12px 14px;margin:0 0 10px;border-radius:10px}
+  .card h2{break-after:avoid}
+  section.en{break-before:page}
+  .shots{grid-template-columns:repeat(4,1fr);gap:10px;break-inside:avoid}
+  .dshots{gap:10px;break-inside:avoid}
+  figure{break-inside:avoid}
+  footer{padding:2px 16px 0;font-size:10px;line-height:1.35}
+  footer span{font-size:10px!important}
+  main{padding-bottom:0}
+  section.lang{margin-bottom:0}
+  .num,.note,.good,.b,.trial{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><span class="logo">PETROKIMA</span>
+    <nav class="jump"><a href="#ar">العربية</a><a href="#en">English</a><a href="guide-managers.pdf">PDF</a></nav></div>
+  <h1>دليل المديرين · Managers' guide</h1>
+  <p class="sub">الموافقات وفريقك على الموبايل والكمبيوتر — بتروكيما للموارد البشرية · Approvals and your team on the phone and the computer — Petrokima HR</p>
+</div></header>
+
+<main class="wrap">
+
+<!-- ═══════════════════════════ العربية ═══════════════════════════ -->
+<section class="lang ar" id="ar" lang="ar" dir="rtl">
+
+<div class="card trial">
+  <h2>فترة تجريبية</h2>
+  <p style="margin:0">التطبيق الآن في <b>فترة تجريبية</b>. <b>استمر أنت وفريقك في استخدام النظام الحالي كالمعتاد</b> (البصمة والإجراءات الحالية) <b>إلى جانب التطبيق الجديد</b>، حتى تُعلن إدارة الموارد البشرية غير ذلك.</p>
+</div>
+
+<div class="card">
+  <h2>لمن هذا الدليل؟</h2>
+  <p style="margin:0">لكل مدير مباشر — أي موظف له موظفون يتبعونه في التطبيق. أنت موظف أيضاً: الدخول وتسجيل الحضور والطلبات كما في <b>دليل الموظف</b> (<b dir="ltr">app.petrokima-hr.com/guide-employees.html</b>). هنا ما يخص فريقك فقط: يظهر لك تبويب <span class="b">✅ الموافقات</span> على الموبايل، وصفحتا <span class="b">Team approvals</span> و<span class="b">Team attendance</span> على الكمبيوتر.</p>
+  <div class="note">لا يوافق أحد على طلبه الخاص: طلباتك أنت تذهب إلى مديرك المباشر. يصلك على الموبايل إشعار بكل طلب جديد، وتذكير كل ساعة (٩ صباحاً – ٥ مساءً، الأحد إلى الخميس) بما ينتظر قرارك.</div>
+</div>
+
+<div class="card">
+  <h2><span class="num">١</span> تبويب الموافقات</h2>
+  <ol>
+    <li>افتح <span class="b">✅ الموافقات</span>. الرقم الأحمر = عدد ما ينتظر قرارك.</li>
+    <li><span class="b">طلبات الإجازات والأذونات من فريقك</span>: تحت كل إجازة ينتظر قرارك يظهر <b>رصيد إجازة الموظف</b> والرصيد بعد الموافقة. اضغط <span class="b">موافقة</span> أو <span class="b">رفض</span> (الرفض يحتاج سبباً).</li>
+    <li>الإجازة بعد موافقتك تذهب إلى الموارد البشرية للقرار النهائي؛ الإذن عادة يُعتمد بموافقتك.</li>
+    <li><span class="b">تنبيهات الموارد البشرية</span>: عقود وفترات اختبار فريقك التي تنتهي قريباً — <span class="b">أوصي بالتجديد</span> / <span class="b">لا أوصي بالتجديد</span>، أو <span class="b">تثبيت</span> / <span class="b">عدم التثبيت</span>، مع ملاحظة. القرار النهائي للموارد البشرية.</li>
+  </ol>
+  <div class="shots">
+    <figure><img src="guide-managers-img/ar-1.jpg" alt="تبويب الموافقات" loading="lazy"><figcaption>✅ الموافقات: تنبيهات الموارد البشرية وطلبات الفريق</figcaption></figure>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="num">٢</span> المأموريات الخارجية</h2>
+  <ol>
+    <li>في بطاقة <span class="b">🚗 المأموريات الخارجية — فريقك</span> تظهر مأموريات فريقك: وافق أو ارفض ما طلبه الموظفون.</li>
+    <li>لتكليف موظف اضغط <span class="b">تكليف بمأمورية</span>: يوم كامل أو جزء من يوم، المكان، الغرض، المشروع (اختياري)، ثم اختر الموظفين وأرسل.</li>
+    <li>الموظف الذي يستخدم التطبيق يؤكد بزر <span class="b">✋ أتعهد بتنفيذ المأمورية</span>؛ ومن لا يستخدمه تذهب مأموريته مباشرة إلى الموارد البشرية. يوم المأمورية المعتمد لا يُخصم فيه تأخير أو انصراف مبكر.</li>
+  </ol>
+  <div class="shots">
+    <figure><img src="guide-managers-img/ar-2.jpg" alt="مأموريات الفريق" loading="lazy"><figcaption>١ — مأموريات فريقك</figcaption></figure>
+    <figure><img src="guide-managers-img/ar-4.jpg" alt="تكليف بمأمورية" loading="lazy"><figcaption>٢ — نافذة التكليف بمأمورية</figcaption></figure>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="num">٣</span> مشروعات فريقك</h2>
+  <ol>
+    <li>في بطاقة <span class="b">مشروعات فريقك</span> اضغط <span class="b">إدارة</span> بجانب الموظف.</li>
+    <li>ابحث عن المشروع بالكود أو الاسم وأضفه، أو احذف مشروعاً مع ذكر السبب. التغيير يسري فوراً.</li>
+    <li>الموظف المكلّف بمشروعات يسجّل الحضور فيها فقط؛ والموظف بدون مشروعات يسجّل في أي مشروع. سجّل أنت أيضاً حضورك في مشروعك.</li>
+  </ol>
+  <div class="shots">
+    <figure><img src="guide-managers-img/ar-3.jpg" alt="مشروعات فريقك" loading="lazy"><figcaption>مشروعات فريقك — زر إدارة</figcaption></figure>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="num">٤</span> بدل المشروع، المبالغ الشهرية والكروت</h2>
+  <ul>
+    <li><span class="b">بدل المشروع لفريقك</span>: محسوب تلقائياً من حضورهم في المشروعات. لا يُصرف شيء إلا بعد موافقتك ثم موافقة الموارد البشرية.</li>
+    <li><span class="b">مبالغ شهرية — فريقك</span>: مبالغ أدخلها زملاء مكلّفون (مثل بدل أو حافز ليوم معيّن). وافق أو ارفض — والقرار النهائي للموارد البشرية.</li>
+    <li><span class="b">الكروت الشخصية — فريقك</span>: وافق على طلبات الكروت الشخصية أو ارفضها.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2><span class="num">٥</span> طلبات إلى الموارد البشرية</h2>
+  <ul>
+    <li><span class="b">طلب تعيين موظفين جدد</span>: العدد، المسمى الوظيفي، والوصف الوظيفي (إلزامي).</li>
+    <li><span class="b">طلب تدريب</span>: لموظفي فريقك.</li>
+    <li><span class="b">طلب جزاء</span>، <span class="b">طلب حافز</span>، <span class="b">طلب عنصر متغير</span>: تذهب إلى عضو مجلس الإدارة ثم إلى الموارد البشرية للقرار النهائي.</li>
+  </ul>
+  <div class="shots">
+    <figure><img src="guide-managers-img/ar-5.jpg" alt="طلب تعيين موظفين جدد" loading="lazy"><figcaption>نافذة طلب تعيين موظفين جدد</figcaption></figure>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="num">٦</span> على الكمبيوتر</h2>
+  <ol>
+    <li>افتح <b dir="ltr">hr.petrokima-hr.com</b> وادخل بالكود وكلمة المرور.</li>
+    <li><span class="b">Team approvals</span>: نفس الموافقات (المأموريات وزر <span class="b">Assign a mission</span>، الإجازات والأذونات بزري <span class="b">Approve</span> و<span class="b">Reject</span>، المشروعات، بدل المشروع، المبالغ الشهرية، الكروت). لمشروعات فريق كبير: <span class="b">⬇ Template</span> ثم <span class="b">⬆ Bulk upload</span> من ملف Excel.</li>
+    <li><span class="b">Team attendance</span>: من حضر اليوم ومتى، أو ملخص أي فترة (التأخير، الأيام الناقصة، الإجازات، المأموريات) — بدون أي مبالغ.</li>
+  </ol>
+  <div class="dshots">
+    <figure class="wide"><img src="guide-managers-img/d-1.jpg" alt="Team approvals" loading="lazy"><figcaption>١ — Team approvals: المأموريات والإجازات مع رصيد الموظف</figcaption></figure>
+    <figure class="wide"><img src="guide-managers-img/d-2.jpg" alt="Team approvals — projects" loading="lazy"><figcaption>٢ — مشروعات الفريق، الرفع من Excel، وبدل المشروع</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════ English ═══════════════════════════ -->
+<section class="lang en" id="en" lang="en" dir="ltr">
+
+<div class="card trial">
+  <h2>Trial period</h2>
+  <p style="margin:0">The app is in a <b>trial period</b>. <b>You and your team keep using the current system as usual</b> (the fingerprint machine and today's procedures) <b>alongside the new app</b>, until HR announces otherwise.</p>
+</div>
+
+<div class="card">
+  <h2>Who is this guide for?</h2>
+  <p style="margin:0">Every direct manager — anyone who has employees reporting to him in the app. You are an employee too: signing in, checking in and your own requests are as in the <b>Employee guide</b> (<b>app.petrokima-hr.com/guide-employees.html</b>). This guide covers your team only: you get the <span class="b">✅ Approvals</span> tab on the phone, and the <span class="b">Team approvals</span> and <span class="b">Team attendance</span> pages on the computer.</p>
+  <div class="note">Nobody approves his own request: your own requests go to your direct manager. Your phone tells you about every new request, and reminds you every hour (9 am – 5 pm, Sunday to Thursday) of what is waiting for your decision.</div>
+</div>
+
+<div class="card">
+  <h2><span class="num">1</span> The Approvals tab</h2>
+  <ol>
+    <li>Open <span class="b">✅ Approvals</span>. The red number = what is waiting for your decision.</li>
+    <li><span class="b">Vacation and permission requests from your team</span>: under each vacation waiting for you, <b>the employee's leave balance</b> and the balance after approving are shown. Tap <span class="b">Approve</span> or <span class="b">Reject</span> (rejecting needs a reason).</li>
+    <li>A vacation you approve goes to HR for the final decision; a permission is usually final with your approval.</li>
+    <li><span class="b">HR alerts</span>: your team's contracts and probation periods ending soon — <span class="b">Recommend renewal</span> / <span class="b">Do not renew</span>, or <span class="b">Confirm</span> / <span class="b">Do not confirm</span>, with a note. HR decides.</li>
+  </ol>
+  <div class="shots">
+    <figure><img src="guide-managers-img/en-1.jpg" alt="Approvals tab" loading="lazy"><figcaption>✅ Approvals: HR alerts and your team's requests</figcaption></figure>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="num">2</span> Outside missions</h2>
+  <ol>
+    <li>The card <span class="b">🚗 Outside missions — your team</span> lists your team's missions: approve or reject those your employees asked for.</li>
+    <li>To send someone, tap <span class="b">Assign a mission</span>: full day(s) or part of a day, place, purpose, project (optional), then choose the employees and send.</li>
+    <li>An employee who uses the app confirms with <span class="b">✋ I undertake this mission</span>; for someone who does not, the mission goes straight to HR. On an approved mission day there is no late or early-leave deduction.</li>
+  </ol>
+  <div class="shots">
+    <figure><img src="guide-managers-img/en-2.jpg" alt="Team missions" loading="lazy"><figcaption>1 — your team's missions</figcaption></figure>
+    <figure><img src="guide-managers-img/en-4.jpg" alt="Assign a mission" loading="lazy"><figcaption>2 — the Assign a mission window</figcaption></figure>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="num">3</span> Your team's projects</h2>
+  <ol>
+    <li>In the card <span class="b">Your team's projects</span> tap <span class="b">Manage</span> next to the employee.</li>
+    <li>Search for a project by code or name and add it, or remove one with a reason. The change applies at once.</li>
+    <li>An employee with projects can check in only at those; one without projects can check in at any project. Check in at your own project too.</li>
+  </ol>
+  <div class="shots">
+    <figure><img src="guide-managers-img/en-3.jpg" alt="Your team's projects" loading="lazy"><figcaption>Your team's projects — the Manage button</figcaption></figure>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="num">4</span> Project Allowance, monthly amounts and business cards</h2>
+  <ul>
+    <li><span class="b">Project Allowance for your team</span>: calculated from their attendance at projects. Nothing is paid until you approve and HR then approves.</li>
+    <li><span class="b">Monthly amounts — your team</span>: amounts entered by colleagues chosen for it (for example an allowance or incentive for certain days). Approve or reject — HR gives the final decision.</li>
+    <li><span class="b">Business cards — your team</span>: approve or reject your team's business card requests.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2><span class="num">5</span> Requests to HR</h2>
+  <ul>
+    <li><span class="b">Request new employees</span>: the number, the job name and the job description (required).</li>
+    <li><span class="b">Request training</span>: for members of your team.</li>
+    <li><span class="b">Request a penalty</span>, <span class="b">Request an incentive</span>, <span class="b">Request a variable element</span>: go to the board member, then to HR for the final decision.</li>
+  </ul>
+  <div class="shots">
+    <figure><img src="guide-managers-img/en-5.jpg" alt="Request new employees" loading="lazy"><figcaption>The Request new employees window</figcaption></figure>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="num">6</span> On the computer</h2>
+  <ol>
+    <li>Open <b>hr.petrokima-hr.com</b> and sign in with your code and password.</li>
+    <li><span class="b">Team approvals</span>: the same approvals (missions with <span class="b">Assign a mission</span>, vacations and permissions with <span class="b">Approve</span> and <span class="b">Reject</span>, projects, Project Allowance, monthly amounts, business cards). For the projects of a large team: <span class="b">⬇ Template</span>, then <span class="b">⬆ Bulk upload</span> from an Excel file.</li>
+    <li><span class="b">Team attendance</span>: who is in today and since when, or a summary of any period (late arrivals, short days, vacations, missions) — no money shown.</li>
+  </ol>
+  <div class="dshots">
+    <figure class="wide"><img src="guide-managers-img/d-1.jpg" alt="Team approvals" loading="lazy"><figcaption>1 — Team approvals: missions and vacations with the employee's balance</figcaption></figure>
+    <figure class="wide"><img src="guide-managers-img/d-2.jpg" alt="Team approvals — projects" loading="lazy"><figcaption>2 — team projects, upload from Excel, and the Project Allowance</figcaption></figure>
+  </div>
+</div>
+</section>
+
+</main>
+<footer>أسئلة؟ تواصل مع إدارة الموارد البشرية · Questions? Contact the HR department · Petrokima Engineering &amp; Contracting<br><span style="font-size:12px">الصور من التطبيق الحقيقي بأسماء تجريبية · Screenshots from the real app with sample names</span></footer>
+</body>
+</html>
